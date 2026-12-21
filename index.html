@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2ece2" />
+  <meta name="description" content="Vivian (@playwithvivian) — creative in Sydney making content, AI workflows, and interactive things for brands." />
+  <title>play with vivian</title>
+
+  <!-- Webfonts matching original typography stack: Inter, Instrument Serif, Geist Mono, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2ece2'/%3E%3Cpath d='M16 5c1.2 7.2 3.8 9.8 11 11-7.2 1.2-9.8 3.8-11 11-1.2-7.2-3.8-9.8-11-11 7.2-1.2 9.8-3.8 11-11z' fill='%23b2647a'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/placeholders/hero-character.png" />
+  <link rel="preload" as="image" href="assets/placeholders/slide-projector.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader Overlay -->
+  <div id="preloader" class="pre" aria-hidden="true">
+    <svg class="pre-ring" width="44" height="44" viewBox="0 0 44 44" fill="none">
+      <circle cx="22" cy="22" r="19" stroke="rgba(178, 100, 122, 0.18)" stroke-width="1.5" />
+      <circle class="pre-arc" cx="22" cy="22" r="19" stroke="#2f2729" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="36 90" />
+    </svg>
+  </div>
+
+  <!-- Mobile Landscape Guard -->
+  <div id="landscape-guard" class="turn" role="status" aria-live="polite">
+    <div class="turn-inner">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <line x1="12" y1="18" x2="12.01" y2="18" />
+      </svg>
+      <span>turn your phone upright to play</span>
+    </div>
+  </div>
+
+  <!-- Virtual Scroll Track (16.4x viewport height, drives rAF storytelling stage) -->
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+  <!-- Fixed Viewport Storytelling Stage -->
+  <main id="stage" class="stage" data-section="01">
+
+    <!-- ============================================================
+         SECTIONS 01 (HOME) & 02 (ABOUT ME) — Unified .world Camera Rig
+         ============================================================ -->
+    <section id="home" class="layer l-hero on live" aria-label="Home and About Me">
+      <div id="world" class="world">
+        <!-- Hero Headline (fades out across 1.5% -> 4% scroll) -->
+        <div id="hero-headline" class="headline">
+          <p class="hero-eyebrow">@playwithvivian &middot; sydney</p>
+          <h1 class="hero-title">i make content, AI workflows and interactive things for brands.</h1>
+        </div>
+
+        <!-- Center 3D Character Portrait + Open Silver Laptop Hardware -->
+        <div id="hero-hardware" class="hero-hardware">
+          <div id="hero-character-wrap" class="frames">
+            <div id="hero-rig" class="hero-rig">
+              <!-- PLACEHOLDER ASSET: Swap with pack/hero/turn/*.webp character sequence -->
+              <img
+                id="hero-character-img"
+                class="hero-char-img"
+                src="assets/placeholders/hero-character.png"
+                alt="3D portrait of Vivian wearing a black playwithvivian cap, black turtleneck, and wired earphones"
+                draggable="false"
+              />
+              <svg class="cap-embroidery" viewBox="0 0 300 120" aria-hidden="true">
+                <defs>
+                  <path id="cap-arc" d="M 52,82 Q 150,55 248,82" />
+                </defs>
+                <text class="cap-text">
+                  <textPath href="#cap-arc" startOffset="50%" text-anchor="middle">playwithvivian</textPath>
+                </text>
+              </svg>
+            </div>
+            <button
+              id="vivian-dance-btn"
+              class="hero-dance-hit hit"
+              type="button"
+              aria-label="tap vivian to make her dance"
+              title="tap vivian to make her dance"
+            ></button>
+            <div id="dance-notes" class="dance-notes" aria-hidden="true"></div>
+          </div>
+
+          <!-- Open Silver Laptop Lid & Base (shares exact .world transform with #about-stage) -->
+          <div id="laptop-shell" class="laptop" aria-hidden="true">
+            <div class="laptop-lid">
+              <div class="laptop-camera-dot"></div>
+              <div class="laptop-screen-hole"></div>
+            </div>
+            <div class="laptop-base">
+              <div class="laptop-keybed"></div>
+              <div class="laptop-lip">
+                <div class="laptop-notch"></div>
+              </div>
+            </div>
+            <div class="laptop-hand laptop-hand-left">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="laptop-hand laptop-hand-right">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Me Stage (02 · about me) — Pixel-locked inside .world laptop screen, zooms to 1:1 -->
+        <div id="about-stage" class="about-stage" aria-label="About Me">
+          <div class="about-room-bg" aria-hidden="true">
+            <div class="about-aurora"></div>
+          </div>
+
+          <!-- Centered Editorial Word-by-Word Illuminated Bio -->
+          <div id="about-content" class="about-content">
+            <p id="about-para" class="para about-para">
+              <span class="w lit">hi,</span>
+              <span class="w lit">i’m</span>
+              <button
+                id="sticker-avatar"
+                class="ic ic-avatar hit lit"
+                type="button"
+                aria-label="that's me"
+                data-caption="that's me!"
+              >
+                <!-- PLACEHOLDER ASSET: Swap with Vivian's avatar portrait -->
+                <img src="assets/placeholders/avatar-vivian.jpg" alt="Vivian avatar" draggable="false" />
+              </button>
+              <span class="w lit">vivian,</span>
+              <span class="w">a</span>
+              <em class="w italic">creative</em>
+              <span class="w">in</span>
+              <span class="w">sydney</span>
+              <button
+                id="sticker-sydney"
+                class="ic hit"
+                type="button"
+                aria-label="Sydney Opera House sticker"
+                data-caption="sydney, australia"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g-opera" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="55%" stop-color="#f5dde6" />
+                      <stop offset="100%" stop-color="#d7dff6" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="32" cy="50" rx="24" ry="5" fill="#d9b8c4" opacity="0.55" />
+                  <path d="M10 47 C12 28 24 18 30 16 C28 30 28 40 30 47 Z" fill="url(#g-opera)" stroke="#cbb6c2" stroke-width="1.5" />
+                  <path d="M22 47 C25 24 39 13 46 12 C42 26 42 38 44 47 Z" fill="url(#g-opera)" stroke="#cbb6c2" stroke-width="1.5" />
+                  <path d="M37 47 C40 31 49 24 55 24 C52 34 51 41 52 47 Z" fill="url(#g-opera)" stroke="#cbb6c2" stroke-width="1.5" />
+                  <rect x="8" y="46" width="48" height="4.5" rx="2.2" fill="#e8cfd7" />
+                </svg>
+              </button>
+              <span class="w">who</span>
+              <span class="w">makes</span>
+              <span class="w">things</span>
+              <span class="w">with</span>
+              <em class="w italic">AI</em>
+              <button
+                id="sticker-ai"
+                class="ic hit"
+                type="button"
+                aria-label="AI sparkles sticker"
+                data-caption="claude, cursor &amp; workflows"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g-spark" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="40%" stop-color="#f7c6da" />
+                      <stop offset="75%" stop-color="#c9d6ff" />
+                      <stop offset="100%" stop-color="#c2f0e2" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M30 8 C32 22 36 26 50 28 C36 30 32 34 30 48 C28 34 24 30 10 28 C24 26 28 22 30 8 Z" fill="url(#g-spark)" stroke="#d1adc0" stroke-width="1.4" />
+                  <path d="M48 38 C49 44 51 46 57 47 C51 48 49 50 48 56 C47 50 45 48 39 47 C45 46 47 44 48 38 Z" fill="#f6d5e2" stroke="#d1adc0" stroke-width="1.2" />
+                </svg>
+              </button><span class="w">.</span>
+              <span class="w">i</span>
+              <span class="w">studied</span>
+              <span class="w">marketing</span>
+              <span class="w">and</span>
+              <span class="w mono">computer science</span>
+              <button
+                id="sticker-cs"
+                class="ic hit"
+                type="button"
+                aria-label="Code keycap sticker"
+                data-caption="marketing + comp sci"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="9" y="13" width="46" height="42" rx="12" fill="#e5cad4" />
+                  <rect x="12" y="10" width="40" height="38" rx="10" fill="#fff9fb" stroke="#dfc3ce" stroke-width="1.5" />
+                  <text x="32" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" font-weight="600" fill="#9a5c70">&lt;/&gt;</text>
+                  <circle cx="46" cy="15" r="5" fill="#f5b8cb" />
+                  <circle cx="46" cy="15" r="2" fill="#fff4c8" />
+                </svg>
+              </button><span class="w">,</span>
+              <span class="w">worked</span>
+              <span class="w">at</span>
+              <em class="w italic">canva</em>
+              <button
+                id="sticker-canva"
+                class="ic hit"
+                type="button"
+                aria-label="Canva badge sticker"
+                data-caption="worked at canva · sydney"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g-canva" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#7ce4f2" />
+                      <stop offset="52%" stop-color="#7f8cf7" />
+                      <stop offset="100%" stop-color="#c38ef5" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="23" fill="url(#g-canva)" stroke="#ffffff" stroke-width="2.5" />
+                  <path d="M39 24 C36 20 27 21 25 29 C23 37 28 43 35 42 C38 41.5 40 39.5 41 37.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+                </svg>
+              </button><span class="w">,</span>
+              <span class="w">and</span>
+              <span class="w">built</span>
+              <span class="w">a</span>
+              <span class="w foil">multi-six-figure</span>
+              <span class="w">beauty</span>
+              <span class="w">brand</span>
+              <button
+                id="sticker-beauty"
+                class="ic hit"
+                type="button"
+                aria-label="Joie Beauty compact mirror sticker"
+                data-caption="joie beauty"
+                data-links='[{"label":"joiebeauty.co ↗","url":"https://joiebeauty.co/"},{"label":"@joiebeautyco ↗","url":"https://www.instagram.com/joiebeautyco/"}]'
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g-compact" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffdce7" />
+                      <stop offset="55%" stop-color="#f2b5c8" />
+                      <stop offset="100%" stop-color="#d88ba3" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="32" cy="19" rx="18" ry="13" fill="url(#g-compact)" stroke="#fff" stroke-width="1.5" />
+                  <ellipse cx="32" cy="19" rx="13" ry="9" fill="#e6f0fa" />
+                  <path d="M23 15 L29 23" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                  <ellipse cx="32" cy="43" rx="20" ry="11" fill="url(#g-compact)" stroke="#fff" stroke-width="1.5" />
+                  <ellipse cx="32" cy="42" rx="14" ry="7" fill="#f7d5c8" />
+                </svg>
+              </button><span class="w">.</span>
+              <span class="w">these</span>
+              <span class="w">days</span>
+              <span class="w">i</span>
+              <span class="w">make</span>
+              <span class="w">videos</span>
+              <span class="w">about</span>
+              <span class="w">tech</span>
+              <span class="w">and</span>
+              <span class="w">my</span>
+              <span class="w">life</span>
+              <button
+                id="sticker-camera"
+                class="ic hit"
+                type="button"
+                aria-label="Camera sticker"
+                data-caption="@playwithvivian"
+                data-links='[{"label":"instagram ↗","url":"https://www.instagram.com/playwithvivian/"}]'
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="10" y="19" width="44" height="30" rx="8" fill="#f5eef2" stroke="#d5bec8" stroke-width="1.8" />
+                  <rect x="18" y="14" width="12" height="6" rx="2.5" fill="#e4ced7" />
+                  <circle cx="34" cy="34" r="10.5" fill="#d9c6d1" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="34" cy="34" r="6.5" fill="#4b3e48" />
+                  <circle cx="36" cy="32" r="2" fill="#ffffff" />
+                  <circle cx="46" cy="25" r="2.2" fill="#e38da3" />
+                </svg>
+              </button><span class="w">,</span>
+              <span class="w">help</span>
+              <span class="w">small</span>
+              <span class="w">businesses</span>
+              <span class="w">set</span>
+              <span class="w">up</span>
+              <span class="w">AI</span>
+              <span class="w">workflows</span>
+              <span class="w">and</span>
+              <span class="w">automations</span>
+              <button
+                id="sticker-toggle"
+                class="ic hit"
+                type="button"
+                aria-label="Automation toggle sticker"
+                data-caption="ai workflows &amp; workshops"
+                data-links='[{"label":"say hi ↗","url":"https://playwithvivian.com/hi"}]'
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="8" y="19" width="48" height="26" rx="13" fill="#f2b8c9" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="42" cy="32" r="9.5" fill="#ffffff" />
+                  <circle cx="39.5" cy="29.5" r="2" fill="#ffeaf0" />
+                </svg>
+              </button><span class="w">,</span>
+              <span class="w">and</span>
+              <span class="w">run</span>
+              <em class="w italic">workshops</em>
+              <span class="w">for</span>
+              <span class="w">their</span>
+              <span class="w">teams.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 03 · MY VIDEOS (#instagram)
+         ============================================================ -->
+    <section id="instagram" class="layer l-vid" aria-label="My Videos">
+      <!-- Reflective dark stage floor -->
+      <div class="pv-floor" aria-hidden="true"></div>
+
+      <!-- Dynamic overhead theatrical spotlight tracking the active podium card -->
+      <div id="pv-spot" class="pv-spot" aria-hidden="true">
+        <div class="pv-spot-cone"></div>
+        <div class="pv-spot-pool"></div>
+      </div>
+
+      <div id="pv-fx" class="pv-fx" aria-hidden="true"></div>
+
+      <div class="pv-inner">
+        <!-- Left Column: Stats, Brand Collab Example, CTA -->
+        <div id="pv-left" class="pv-left">
+          <div class="pv-head">
+            <p class="pv-kicker">
+              <span>MY VIDEOS &middot;</span>
+              <svg class="pv-ig-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4.5" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <a class="pv-handle hit" href="https://www.instagram.com/playwithvivian/" target="_blank" rel="noopener">@PLAYWITHVIVIAN</a>
+            </p>
+            <div id="view-counter" class="pv-count">2,643,123</div>
+            <p class="pv-sub">views, and counting &middot; <strong>6,723</strong> followers</p>
+          </div>
+
+          <!-- Brand Collab Example -->
+          <a
+            id="collab-card"
+            class="pv-collab hit"
+            href="https://www.instagram.com/reel/DgO3YW0gTKs/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="pv-collab-thumb">
+              <!-- PLACEHOLDER ASSET: Swap with Higgsfield reel cover -->
+              <img src="assets/placeholders/reel-higgsfield.jpg" alt="Higgsfield brand collaboration reel" loading="lazy" />
+            </div>
+            <div class="pv-collab-meta">
+              <span class="pv-collab-kicker"><i class="pv-dot"></i>BRAND COLLAB &middot; EXAMPLE</span>
+              <span class="pv-collab-title">higgsfield</span>
+              <span class="pv-collab-watch">&#9654; 123K &middot; watch &#8599;</span>
+            </div>
+          </a>
+
+          <p class="pv-cta">
+            want one for your brand?
+            <a id="brand-cta-link" class="hit" href="https://playwithvivian.com/hi?door=brand" target="_blank" rel="noopener">say hi</a>
+          </p>
+        </div>
+
+        <!-- Right Column: 3-Column Iridescent Podium Grid -->
+        <div class="pv-pod-wrap">
+          <div id="podium-grid" class="pv-pod">
+            <!-- Col 0: STORYTELLING (155px Podium) -->
+            <div class="pv-col pv-col-1" data-index="0">
+              <a
+                id="reel-card-storytelling"
+                class="pv-card hit playing"
+                href="https://www.instagram.com/reel/Dbva_wdxh0C/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Storytelling reel — 490K views"
+              >
+                <span class="pv-progress"><i></i></span>
+                <!-- PLACEHOLDER ASSET: Swap with Storytelling reel cover/video -->
+                <img src="assets/placeholders/reel-storytelling.jpg" alt="Nighttime ocean beach with glowing sky lanterns" loading="lazy" />
+                <span class="pv-chip">STORYTELLING</span>
+                <span class="pv-caption-sub">what if i do want</span>
+                <span class="pv-sheen" aria-hidden="true"></span>
+              </a>
+              <div class="pv-pillar pv-pillar-1">
+                <span class="pv-stat">490K</span>
+                <span class="pv-stat-lbl" data-cat="STORYTELLING">VIEWS</span>
+              </div>
+            </div>
+
+            <!-- Col 1: TRAVEL (230px Tallest Center Podium) -->
+            <div class="pv-col pv-col-2" data-index="1">
+              <a
+                id="reel-card-travel"
+                class="pv-card hit"
+                href="https://www.instagram.com/reel/DchBrK3oLQh/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Travel reel — 727K views"
+              >
+                <span class="pv-progress"><i></i></span>
+                <!-- PLACEHOLDER ASSET: Swap with Travel reel cover/video -->
+                <img src="assets/placeholders/reel-travel.jpg" alt="Daytime Parisian street walk" loading="lazy" />
+                <span class="pv-chip">TRAVEL</span>
+                <span class="pv-caption-sub">i got tired of waiting (so i went alone)</span>
+                <span class="pv-sheen" aria-hidden="true"></span>
+              </a>
+              <div class="pv-pillar pv-pillar-2">
+                <span class="pv-stat">727K</span>
+                <span class="pv-stat-lbl" data-cat="TRAVEL">VIEWS</span>
+              </div>
+            </div>
+
+            <!-- Col 2: TECH (137px Right Podium) -->
+            <div class="pv-col pv-col-3" data-index="2">
+              <a
+                id="reel-card-tech"
+                class="pv-card hit"
+                href="https://www.instagram.com/reel/DfxShYjvPN2/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Tech reel — 434K views"
+              >
+                <span class="pv-progress"><i></i></span>
+                <!-- PLACEHOLDER ASSET: Swap with Tech reel cover/video -->
+                <img src="assets/placeholders/reel-tech.jpg" alt="Laptop showing interactive koi pond homepage" loading="lazy" />
+                <span class="pv-chip">TECH</span>
+                <span class="pv-caption-sub">made an interactive homepage for my personal website</span>
+                <span class="pv-sheen" aria-hidden="true"></span>
+              </a>
+              <div class="pv-pillar pv-pillar-3">
+                <span class="pv-stat">434K</span>
+                <span class="pv-stat-lbl" data-cat="TECH">VIEWS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 04 · THINGS I'VE BUILT (#built)
+         ============================================================ -->
+    <section id="built" class="layer l-proj" aria-label="Things I've Built">
+      <!-- Volumetric Trapezoidal Light Cone & Dust Motes Canvas (from Projector Lens -> Wall) -->
+      <canvas id="proj-beam-canvas" class="proj-beam" aria-hidden="true"></canvas>
+
+      <div class="proj-inner">
+        <!-- Top-Left Slide Caption -->
+        <div id="proj-caption" class="proj-cap" aria-live="polite">
+          <div id="proj-counter" class="proj-num">01 / 04</div>
+          <h2 id="proj-title" class="proj-title">koi pond</h2>
+          <p id="proj-desc" class="proj-desc">my home page. 550k+ views on the reels about it.</p>
+          <div id="proj-links" class="proj-links">
+            <a class="proj-pill hit" href="https://playwithvivian.com/" target="_blank" rel="noopener">playwithvivian.com &#8599;</a>
+          </div>
+        </div>
+
+        <!-- Right 16:10 Projection Wall (transform-origin anchored at projector lens) -->
+        <div id="proj-wall" class="proj-wall">
+          <a
+            id="proj-wall-link"
+            class="proj-screen hit"
+            href="https://playwithvivian.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open projected project: koi pond"
+          >
+            <!-- PLACEHOLDER ASSETS: Swap with Vivian's 4 project screenshots -->
+            <img
+              id="proj-slide-0"
+              class="proj-slide active"
+              src="assets/placeholders/slide-01-koipond.jpg"
+              alt="koi pond interactive homepage screenshot"
+            />
+            <img
+              id="proj-slide-1"
+              class="proj-slide"
+              src="assets/placeholders/slide-02-photobooth.jpg"
+              alt="photobooth web app screenshot"
+              loading="lazy"
+            />
+            <img
+              id="proj-slide-2"
+              class="proj-slide"
+              src="assets/placeholders/slide-03-globe.jpg"
+              alt="where i've been interactive 3D travel globe screenshot"
+              loading="lazy"
+            />
+            <img
+              id="proj-slide-3"
+              class="proj-slide"
+              src="assets/placeholders/slide-04-joiebeauty.jpg"
+              alt="joie beauty e-commerce storefront screenshot"
+              loading="lazy"
+            />
+            <span class="proj-hot" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <!-- Bottom-Left Photorealistic 3D Pearlescent Retro Slide Projector -->
+        <p id="proj-hint" class="proj-hint">click the projector for the next slide</p>
+        <button
+          id="projector-btn"
+          class="proj hit"
+          type="button"
+          aria-label="next slide"
+        >
+          <!-- PLACEHOLDER ASSET: Swap with pack/objects/slide-projector.webp -->
+          <img
+            id="projector-img"
+            class="proj-sprite"
+            src="assets/placeholders/slide-projector.png"
+            alt="Pearlescent retro slide projector"
+            draggable="false"
+          />
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 05 · SAY HI & FOOTER (#say-hi)
+         ============================================================ -->
+    <section id="say-hi" class="layer l-contact" aria-label="Say Hi">
+      <div class="contact-inner">
+        <p class="para contact-para">
+          <span class="contact-avatar">
+            <!-- PLACEHOLDER ASSET: Swap with Vivian's circular avatar -->
+            <img src="assets/placeholders/avatar-vivian.jpg" alt="Vivian" draggable="false" />
+          </span>
+          <span>want to make something together? </span>
+          <a id="contact-door-link" class="contact-serif hit" href="https://playwithvivian.com/hi" target="_blank" rel="noopener">knock on my door</a><span>, email me at </span>
+          <a id="contact-email-link" class="w mono contact-pill hit" href="mailto:hi@playwithvivian.com">hi@playwithvivian.com</a>
+          <span> or say hi on instagram, </span>
+          <a id="contact-ig-link" class="contact-serif hit" href="https://www.instagram.com/playwithvivian/" target="_blank" rel="noopener">@playwithvivian</a><span>.</span>
+        </p>
+
+        <footer class="contact-foot">
+          <span>play with vivian &middot; sydney &middot; 2026</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ALWAYS-ON FX OVERLAY (.l-fx) — Glowing Floorline & Dropped 3D Stickers
+         ============================================================ -->
+    <div id="fx-layer" class="layer l-fx on" aria-hidden="true">
+      <div id="fx-floorline" class="floorline"></div>
+      <div id="sticker-floor-dock" class="sticker-floor-dock" aria-live="polite"></div>
+      <div id="cascade-drops" class="cascade-drops"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PERSISTENT FIXED CHROME (Sound Knob & Pearlescent iPod Nav)
+       ============================================================ -->
+
+  <!-- Top-Right Brushed Chrome Sound Knob -->
+  <button
+    id="sound-knob"
+    class="knob hit"
+    type="button"
+    aria-pressed="false"
+    aria-label="Toggle ambient sound"
+  >
+    <span class="knob-dial" aria-hidden="true">
+      <span class="knob-cap">
+        <span class="knob-notch"></span>
+      </span>
+    </span>
+    <span id="sound-label" class="knob-lbl">sound off</span>
+  </button>
+
+  <!-- Bottom-Right Iridescent Pearlescent iPod Section Navigator -->
+  <nav id="ipod-nav" class="player" aria-label="sections">
+    <div class="player-shell">
+      <div id="ipod-screen" class="player-screen">
+        <div id="ipod-now" class="player-now">
+          <span id="ipod-now-num">01</span>
+          <span class="player-dot">&middot;</span>
+          <span id="ipod-now-name">home</span>
+        </div>
+        <ul id="ipod-list" class="player-list" role="menu" aria-label="All sections">
+          <li role="none"><button type="button" role="menuitem" class="player-row hit active" data-goto="0"><span>01</span> home</button></li>
+          <li role="none"><button type="button" role="menuitem" class="player-row hit" data-goto="1"><span>02</span> about me</button></li>
+          <li role="none"><button type="button" role="menuitem" class="player-row hit" data-goto="2"><span>03</span> my videos</button></li>
+          <li role="none"><button type="button" role="menuitem" class="player-row hit" data-goto="3"><span>04</span> things i've built</button></li>
+          <li role="none"><button type="button" role="menuitem" class="player-row hit" data-goto="4"><span>05</span> say hi</button></li>
+        </ul>
+      </div>
+
+      <div
+        id="ipod-wheel"
+        class="player-wheel"
+        role="slider"
+        tabindex="0"
+        aria-label="drag round to move between sections"
+        aria-valuemin="1"
+        aria-valuemax="5"
+        aria-valuenow="1"
+        aria-valuetext="01 · home"
+      >
+        <button id="ipod-menu-btn" class="pw-btn pw-menu hit" type="button" aria-label="list all sections">menu</button>
+        <button id="ipod-prev-btn" class="pw-btn pw-prev hit" type="button" aria-label="previous section">&#9664;&#9664;</button>
+        <button id="ipod-next-btn" class="pw-btn pw-next hit" type="button" aria-label="next section">&#9654;&#9654;</button>
+        <button id="ipod-play-btn" class="pw-btn pw-play hit" type="button" aria-label="advance or play">&#9654;&#10073;&#10073;</button>
+        <button id="ipod-center-btn" class="pw-center hit" type="button" aria-label="select section"></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Custom Cursor & Fluffy Samoyed Companion Sprite (Desktop Fine Pointer) -->
+  <div id="custom-cursor" class="cursor" aria-hidden="true">
+    <div id="cursor-dot" class="c-dot"></div>
+    <div id="cursor-dog" class="c-dog idle">
+      <svg viewBox="0 0 48 40" width="38" height="32">
+        <ellipse cx="24" cy="36" rx="12" ry="3" fill="rgba(47,39,41,0.16)" />
+        <circle class="dog-tail" cx="11" cy="21" r="5.5" fill="#ffffff" stroke="#d8cfd2" stroke-width="1" />
+        <ellipse cx="22" cy="25" rx="11" ry="8" fill="#ffffff" stroke="#d8cfd2" stroke-width="1" />
+        <circle class="dog-paw-1" cx="16" cy="33" r="2.6" fill="#ffffff" stroke="#cfc4c8" stroke-width="0.9" />
+        <circle class="dog-paw-2" cx="27" cy="33" r="2.6" fill="#ffffff" stroke="#cfc4c8" stroke-width="0.9" />
+        <polygon points="25,10 28,4 31,11" fill="#ffffff" stroke="#d8cfd2" stroke-width="1" />
+        <polygon points="33,11 37,4 38,12" fill="#ffffff" stroke="#d8cfd2" stroke-width="1" />
+        <polygon points="27,9 28.5,5.8 30,10" fill="#f3c5d0" />
+        <polygon points="34.2,10 36.2,6 36.8,11" fill="#f3c5d0" />
+        <circle cx="31" cy="17" r="8.5" fill="#ffffff" stroke="#d8cfd2" stroke-width="1" />
+        <circle cx="29.5" cy="16" r="1.2" fill="#2f2729" />
+        <circle cx="35" cy="16" r="1.2" fill="#2f2729" />
+        <ellipse cx="27.8" cy="18.2" rx="1.5" ry="0.9" fill="#f4b8c6" opacity="0.8" />
+        <ellipse cx="36.4" cy="18.2" rx="1.5" ry="0.9" fill="#f4b8c6" opacity="0.8" />
+        <circle cx="32.6" cy="17.8" r="1.1" fill="#2f2729" />
+        <path d="M31.2 19.4 Q32.6 21 34 19.4" fill="none" stroke="#2f2729" stroke-width="1" stroke-linecap="round" />
+        <ellipse class="dog-tongue" cx="32.6" cy="20.7" rx="1.1" ry="1.4" fill="#e87d96" />
+      </svg>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
