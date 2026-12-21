@@ -1,55 +1,85 @@
 /* ==========================================================================
-   play with vivian — Interactive Storytelling & UI Engine (Vanilla JS)
-   Matches original 16.4xvh scroll track, ~750ms rAF lerp, unified .world
-   zoom matrix, Section 03 moving spotlight, and Section 04 3D projector beam
+   nicole angela · portfolio 2026 — Interactive Storytelling & UI Engine
+   16.4xvh scroll track, ~750ms rAF lerp, unified .world laptop zoom,
+   Section 03 moving spotlight, Section 04 3D projector beam, & detail drawer
    ========================================================================== */
 
 (() => {
   "use strict";
 
   /* ------------------------------------------------------------------------
-     1. Content & Section Specifications (Matched to Original Scroll Checkpoints)
+     1. Content & Section Specifications
      ------------------------------------------------------------------------ */
   const SECTIONS = [
     { id: "01", slug: "home", name: "home", anchorProgress: 0.0 },
     { id: "02", slug: "about", name: "about me", anchorProgress: 0.27 },
-    { id: "03", slug: "videos", name: "my videos", anchorProgress: 0.48 },
-    { id: "04", slug: "built", name: "things i've built", anchorProgress: 0.69 },
+    { id: "03", slug: "social", name: "social & stories", anchorProgress: 0.48 },
+    { id: "04", slug: "work", name: "featured work", anchorProgress: 0.69 },
     { id: "05", slug: "say-hi", name: "say hi", anchorProgress: 0.97 },
   ];
 
   const PROJECTS = [
     {
       num: "01 / 04",
-      title: "koi pond",
-      desc: "my home page. 550k+ views on the reels about it.",
-      primaryUrl: "https://playwithvivian.com/",
-      links: [{ label: "playwithvivian.com \u2197", url: "https://playwithvivian.com/" }],
+      title: "mixmatch market",
+      desc: "PR team volunteer \u00b7 contacted 15 media partners & brands for the oct 2026 gen-z bazaar.",
+      modal: "case-mixmatch",
+      links: [
+        { label: "open case study \u2197", modal: "case-mixmatch" },
+        { label: "@nic0leangela \u2197", url: "https://instagram.com/nic0leangela" },
+      ],
     },
     {
       num: "02 / 04",
-      title: "photobooth",
-      desc: "step inside, take a strip, keep it.",
-      primaryUrl: "https://playwithvivian.com/photobooth",
-      links: [{ label: "playwithvivian.com/photobooth \u2197", url: "https://playwithvivian.com/photobooth" }],
+      title: "community & inclusive PR",
+      desc: "inklusio, advocares, know it, lookatlove & ~30 children taught communication skills.",
+      modal: "case-community",
+      links: [
+        { label: "roles & timeline \u2197", modal: "case-community" },
+        { label: "linkedin \u2197", url: "https://linkedin.com/in/nic0leangela" },
+      ],
     },
     {
       num: "03 / 04",
-      title: "where i've been",
-      desc: "a globe of every place i've been.",
-      primaryUrl: "https://playwithvivian.com/where-ive-been",
-      links: [{ label: "playwithvivian.com/where-ive-been \u2197", url: "https://playwithvivian.com/where-ive-been" }],
+      title: "stories & STEM carousels",
+      desc: "#jagasatucerita top 10 finalist (9 slides) & rootedinstem AI in space exploration (8 slides).",
+      modal: "story-jsc",
+      links: [
+        { label: "read #jagasatucerita \u2197", modal: "story-jsc" },
+        { label: "read rootedinstem \u2197", modal: "story-ris" },
+      ],
     },
     {
       num: "04 / 04",
-      title: "joie beauty",
-      desc: "my beauty brand. built it to multi-six-figures.",
-      primaryUrl: "https://joiebeauty.co/",
+      title: "muse & 100+ certificates",
+      desc: "freelance beauty, editorial & character muse (@musebyngela) + verified training credentials.",
+      modal: "muse-certs",
       links: [
-        { label: "joiebeauty.co \u2197", url: "https://joiebeauty.co/" },
-        { label: "@joiebeautyco \u2197", url: "https://www.instagram.com/joiebeautyco/" },
+        { label: "lookbook & certs \u2197", modal: "muse-certs" },
+        { label: "@musebyngela \u2197", url: "https://instagram.com/musebyngela" },
       ],
     },
+  ];
+
+  const CURATED_CERTS = [
+    { src: "c_mhcv.jpg", cat: "vol", title: "Mental Health Campaign Volunteer", sub: "Dirimu \u00d7 Menty Space \u00b7 Oct 6\u201311, 2026" },
+    { src: "c_mix.jpg", cat: "vol", title: "Public Relations Team, Volunteer", sub: "MixMatch Market Vol. 1 \u00b7 Oct 6, 2026" },
+    { src: "c_speak.jpg", cat: "trn", title: "Public Speaking: Master Your Voice", sub: "Motiva Center \u00b7 Oct 2, 2026" },
+    { src: "c_msseo.jpg", cat: "trn", title: "SEO & Content Writing", sub: "MySkill \u00b7 Sep 7, 2026" },
+    { src: "c_dilema.jpg", cat: "vol", title: "Dilema Ruang Aman", sub: "Srikandi Berkarya \u00b7 Sep 6, 2026" },
+    { src: "c_tdc.jpg", cat: "trn", title: "Brand Yourself, Lead the Future", sub: "TDC Summit Fest \u00b7 Sep 5, 2026" },
+    { src: "c_aitrain.jpg", cat: "trn", title: "AI Training (15 JP)", sub: "Generation Girl Batch 17 \u00b7 Aug 23\u201327, 2026" },
+    { src: "c_msmc.jpg", cat: "trn", title: "Creating Marketing Campaign", sub: "MySkill \u00b7 Aug 20, 2026" },
+    { src: "c_canva.jpg", cat: "trn", title: "Masterclass Canva AI", sub: "SGB VA Community \u00b7 Aug 19\u201320, 2026" },
+    { src: "c_improve.jpg", cat: "trn", title: "The Power of Voice", sub: "ImproveHub \u00b7 Aug 16, 2026" },
+    { src: "c_write.jpg", cat: "trn", title: "Write to Earn: Article Writing", sub: "Girls Beyond \u00b7 Aug 14, 2026" },
+    { src: "c_sgbsmm.jpg", cat: "trn", title: "Remote Social Media Manager", sub: "SGB VA Community \u00b7 Aug 12\u201313, 2026" },
+    { src: "c_revou.jpg", cat: "trn", title: "Intro to Digital Marketing", sub: "RevoU \u00b7 Aug 2026" },
+    { src: "c_pulse.jpg", cat: "vol", title: "Online Volunteer \u00b7 Pulse Patrol", sub: "Bulan Bakti 2026 \u00b7 BEM IKM FKUI" },
+    { src: "c_sehat.jpg", cat: "vol", title: "Online Volunteer \u00b7 SEHAT Campaign", sub: "AMSA Youth Project UGM" },
+    { src: "c_lal.jpg", cat: "vol", title: "Across Piling Peaks", sub: "LookAtLove \u00b7 Certificate of Participation" },
+    { src: "c_uiwib.jpg", cat: "trn", title: "Build Your Portfolio Workshop", sub: "UI Women in Business" },
+    { src: "c_harisenin.jpg", cat: "trn", title: "Content Creator Starter Pack", sub: "Harisenin.com \u00d7 Teens Club" },
   ];
 
   // Normalized center of circular glass lens inside assets/placeholders/slide-projector.png
@@ -69,7 +99,7 @@
   const heroHeadline = document.getElementById("hero-headline");
   const heroHardware = document.getElementById("hero-hardware");
   const heroCharWrap = document.getElementById("hero-character-wrap");
-  const danceBtn = document.getElementById("vivian-dance-btn");
+  const danceBtn = document.getElementById("nicole-dance-btn");
   const danceNotes = document.getElementById("dance-notes");
 
   const aboutStage = document.getElementById("about-stage");
@@ -106,6 +136,16 @@
   const projectorBtn = document.getElementById("projector-btn");
 
   const layerContact = document.getElementById("say-hi");
+
+  const pmodal = document.getElementById("portfolio-modal");
+  const pmodalBackdrop = document.getElementById("pmodal-backdrop");
+  const pmodalClose = document.getElementById("pmodal-close");
+  const pmodalKicker = document.getElementById("pmodal-kicker");
+  const pmodalTitle = document.getElementById("pmodal-title");
+  const pmodalBody = document.getElementById("pmodal-body");
+  const pmodalTabs = Array.from(document.querySelectorAll(".pmodal-tab"));
+  const zoomLb = document.getElementById("zoom-lb");
+  const zoomLbImg = document.getElementById("zoom-lb-img");
 
   const soundKnob = document.getElementById("sound-knob");
   const soundLabel = document.getElementById("sound-label");
@@ -265,14 +305,261 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Responsive Viewport, .world Laptop Quad & Beam Canvas Sizing
+     4. Interactive Portfolio Detail Drawer & Lightbox
+     ------------------------------------------------------------------------ */
+  let certFilter = "all";
+
+  function renderCertGridHTML() {
+    const filtered = CURATED_CERTS.filter((c) => certFilter === "all" || c.cat === certFilter);
+    return filtered
+      .map(
+        (c) => `
+        <div class="pm-card">
+          <img class="pm-photo" src="assets/nicole/g-${c.src}" alt="Certificate: ${c.title}" data-zoom />
+          <span class="pm-meta">${c.cat === "vol" ? "VOLUNTEERING & CAMPAIGNS" : "TRAINING"}</span>
+          <h3>${c.title}</h3>
+          <p>${c.sub}</p>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderModalTab(tabKey) {
+    pmodalTabs.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tabKey);
+    });
+
+    if (tabKey === "case-mixmatch") {
+      pmodalKicker.textContent = "CASE STUDY \u00b7 PUBLIC RELATIONS";
+      pmodalTitle.textContent = "MixMatch Market Vol. 1";
+      pmodalBody.innerHTML = `
+        <p class="pm-lede">
+          <strong>Public Relations Team Volunteer (3-month program)</strong> &mdash; A Gen-Z fashion, F&amp;B and lifestyle bazaar,
+          <em>&ldquo;2026 is the New 2016&rdquo;</em>, held October 2&ndash;3, 2026 in Jakarta.
+        </p>
+        <div class="pm-pills">
+          <span class="pm-pill">15 media partners &amp; brands contacted</span>
+          <span class="pm-pill">Media outreach</span>
+          <span class="pm-pill">Brand communication</span>
+          <span class="pm-pill">Verified Oct 6, 2026</span>
+        </div>
+        <div class="pm-grid">
+          <div class="pm-card">
+            <span class="pm-meta">OUTREACH</span>
+            <h3>15 Partners &amp; Brands</h3>
+            <p>Reached out to 15 external media partners and lifestyle brands with clear briefs and consistent brand tone to build pre-event awareness.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">EXECUTION</span>
+            <h3>Relationship Building</h3>
+            <p>Maintained responsive, professional follow-ups across external media and brand contacts throughout the 3-month campaign window.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">VERIFIED RESULT</span>
+            <h3>Founder Certificate</h3>
+            <p>Participation and PR contribution certified by MixMatch Market co-founders Nicole Serafina Ryned and Felice Julz Sanitia (Oct 6, 2026).</p>
+          </div>
+        </div>
+        <div class="pm-strip">
+          <figure><img src="assets/nicole/g-mix_team.jpg" alt="MixMatch Market PR team" data-zoom /><figcaption>MixMatch Market PR Team</figcaption></figure>
+          <figure><img src="assets/nicole/g-mix_sign.jpg" alt="MixMatch Market welcome board" data-zoom /><figcaption>Event Booth Welcome Sign</figcaption></figure>
+          <figure><img src="assets/nicole/g-c_mix.jpg" alt="MixMatch Market PR Volunteer Certificate" data-zoom /><figcaption>Verified PR Volunteer Certificate</figcaption></figure>
+        </div>
+      `;
+    } else if (tabKey === "case-community") {
+      pmodalKicker.textContent = "EXPERIENCE \u00b7 PR, TEACHING & LANGUAGES";
+      pmodalTitle.textContent = "Inclusive PR, Organizations & Timeline";
+      pmodalBody.innerHTML = `
+        <p class="pm-lede">
+          From high-school student council PR (OSIS Humas) at SMA Katolik Sang Timur Jakarta to youth nonprofits, disability &amp; autism advocacy, and teaching communication skills to ~30 children.
+        </p>
+        <div class="pm-grid">
+          <div class="pm-card">
+            <span class="pm-meta">AUG 2026 &ndash; PRESENT</span>
+            <h3>Inklusio</h3>
+            <p>Public Relations Volunteer for an initiative serving the hearing and Deaf communities with accessible, considerate messaging.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">2025 &ndash; 2026</span>
+            <h3>Advocares</h3>
+            <p>Public Relations for an autism research &amp; advocacy project &mdash; connecting respectfully with parents of autistic children and experts.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">SEP 2026 &ndash; PRESENT</span>
+            <h3>Know It (@knowit_id)</h3>
+            <p>Public Relations for a youth-led education nonprofit supporting SDG 4: Quality Education.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">AUG 2026 &ndash; PRESENT</span>
+            <h3>LookAtLove</h3>
+            <p>PR &amp; Content Volunteer (Write to Publish Vol. III), writing educational storytelling on social awareness &amp; youth empowerment.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">AUG &ndash; SEP 2026</span>
+            <h3>Teaching ~30 Children</h3>
+            <p>Taught basic communication skills (self-introductions, active listening, polite expression, confidence) with a church youth team, plus private elementary tutoring.</p>
+          </div>
+          <div class="pm-card">
+            <span class="pm-meta">2023 &ndash; 2026 &middot; EDUCATION &amp; LANGUAGES</span>
+            <h3>Sang Timur &amp; Languages</h3>
+            <p><strong>SMA Katolik Sang Timur Jakarta</strong> (IPS, 2021&ndash;2026; OSIS Humas 2023&ndash;2025) &middot; <strong>Global Sevilla</strong> (Cambridge, 2014&ndash;2020). Languages: <strong>Indonesian</strong> (Native), <strong>English</strong> (Advanced), <strong>Mandarin</strong> (Basic).</p>
+          </div>
+        </div>
+        <div class="pm-strip">
+          <figure><img src="assets/nicole/g-knowit.jpg" alt="Know It PR team introduction post" data-zoom /><figcaption>@knowit_id PR Team Intro</figcaption></figure>
+          <figure><img src="assets/nicole/g-teach1.jpg" alt="Children communication skills class" data-zoom /><figcaption>Communication Class (~30 kids)</figcaption></figure>
+          <figure><img src="assets/nicole/g-teach2.jpg" alt="Group activity in communication class" data-zoom /><figcaption>Group Listening Activity</figcaption></figure>
+          <figure><img src="assets/nicole/g-srikandi_card.jpg" alt="Srikandi Berkarya member card" data-zoom /><figcaption>Srikandi Berkarya Member</figcaption></figure>
+          <figure><img src="assets/nicole/g-jss_card.jpg" alt="JagaSatuSatu.id member card" data-zoom /><figcaption>JagaSatuSatu.id Member</figcaption></figure>
+        </div>
+      `;
+    } else if (tabKey === "story-jsc") {
+      pmodalKicker.textContent = "TOP 10 FINALIST \u00b7 #JAGASATUCERITA (2026)";
+      pmodalTitle.textContent = "When Misunderstanding Teaches the Meaning of Friendship";
+      const slides = Array.from({ length: 9 }, (_, i) => i + 1)
+        .map(
+          (n) =>
+            `<figure><img src="assets/nicole/g-jsc${n}.jpg" alt="#JagaSatuCerita slide ${n}" data-zoom /><figcaption>Slide 0${n} / 09</figcaption></figure>`
+        )
+        .join("");
+      pmodalBody.innerHTML = `
+        <p class="pm-lede">
+          <em>Ketika Kesalahpahaman Mengajarkan Arti Pertemanan</em> &mdash; Published by <strong>@jagasatusatu.id</strong> and selected as a
+          <strong>Top 10 Finalist</strong>. Swipe horizontally or click any slide to zoom in.
+        </p>
+        <blockquote class="pm-quote">&ldquo;Conflict doesn&rsquo;t just test a friendship. It can teach us how to be better friends.&rdquo;</blockquote>
+        <div class="pm-strip">${slides}</div>
+      `;
+    } else if (tabKey === "story-ris") {
+      pmodalKicker.textContent = "ROOTEDINSTEM \u00b7 CO-WRITTEN EDUCATIONAL CAROUSEL";
+      pmodalTitle.textContent = "Beyond Our A-eyes: AI Pushing Space Exploration";
+      const slides = Array.from({ length: 8 }, (_, i) => i + 1)
+        .map(
+          (n) =>
+            `<figure><img src="assets/nicole/g-ris${n}.jpg" alt="RootedInSTEM slide ${n}" data-zoom /><figcaption>Slide 0${n} / 08</figcaption></figure>`
+        )
+        .join("");
+      pmodalBody.innerHTML = `
+        <p class="pm-lede">
+          Co-written with Nadine on the <strong>RootedInSTEM Creative Design Team</strong> (@rootedinstem_org, published Oct 8, 2026).
+          Translates LIGO gravitational-wave CNN detection and Mars Perseverance autonomy into clear, student-friendly storytelling.
+        </p>
+        <div class="pm-pills">
+          <span class="pm-pill">Black hole &amp; neutron star mergers</span>
+          <span class="pm-pill">Perseverance rover autonomy</span>
+          <span class="pm-pill">52 likes &middot; 22 reposts &middot; 17 comments</span>
+        </div>
+        <div class="pm-strip">${slides}</div>
+        <div class="pm-strip">
+          <figure><img src="assets/nicole/g-doc.jpg" alt="Shared Google Doc slide draft" data-zoom /><figcaption>Shared Google Doc Copy Draft</figcaption></figure>
+          <figure><img src="assets/nicole/g-tracker.jpg" alt="RootedInSTEM approved topic tracker" data-zoom /><figcaption>Approved Topic Tracker</figcaption></figure>
+        </div>
+      `;
+    } else if (tabKey === "muse-certs") {
+      pmodalKicker.textContent = "FREELANCE MUSE (@MUSEBYNGELA) & VERIFIED CERTIFICATES";
+      pmodalTitle.textContent = "Muse Lookbook & Achievements";
+      pmodalBody.innerHTML = `
+        <p class="pm-lede">
+          <strong>Freelance Muse &amp; Portrait Model</strong> (Height 157 cm &middot; Size M &middot; Shoes EU 37) for beauty, skincare, editorial studio, cafe lifestyle, and cosplay/character shoots &mdash; paired with <strong>100+ training &amp; volunteering certificates</strong>.
+        </p>
+        <div class="pm-pills">
+          <a class="pm-pill link hit" href="https://instagram.com/musebyngela" target="_blank" rel="noopener">@musebyngela \u2197</a>
+          <a class="pm-pill link hit" href="https://instagram.com/nic0leangela" target="_blank" rel="noopener">@nic0leangela (87.1K views) \u2197</a>
+          <span class="pm-pill">Beauty &amp; editorial</span>
+          <span class="pm-pill">Cafe &amp; lifestyle</span>
+          <span class="pm-pill">Character styling</span>
+        </div>
+        <div class="pm-strip">
+          <figure><img src="assets/nicole/g-mod_beauty.jpg" alt="Straight-hair beauty studio portrait" data-zoom /><figcaption>Beauty Studio &middot; Sep 4, 2026</figcaption></figure>
+          <figure><img src="assets/nicole/g-mod_editorial.jpg" alt="Wavy-hair editorial studio portrait" data-zoom /><figcaption>Editorial Studio &middot; Sep 2, 2026</figcaption></figure>
+          <figure><img src="assets/nicole/g-mod_teddy.jpg" alt="Standing portrait with plush prop" data-zoom /><figcaption>Lifestyle 3/4 &middot; Oct 9, 2026</figcaption></figure>
+          <figure><img src="assets/nicole/g-mod_cafe.jpg" alt="Seated cafe portrait" data-zoom /><figcaption>Cafe Lifestyle &middot; Oct 9, 2026</figcaption></figure>
+          <figure><img src="assets/nicole/g-mod_mirror.jpg" alt="Vintage mirror reflection portrait" data-zoom /><figcaption>Mirror Profile &middot; Oct 9, 2026</figcaption></figure>
+          <figure><img src="assets/nicole/g-mod_char.jpg" alt="Character styling with silver wig" data-zoom /><figcaption>Character Styling</figcaption></figure>
+          <figure><img src="assets/nicole/g-ig_profile.jpg" alt="Instagram @nic0leangela profile" data-zoom /><figcaption>@nic0leangela Profile (3,448)</figcaption></figure>
+          <figure><img src="assets/nicole/g-insights.jpg" alt="Instagram 87.1K views dashboard" data-zoom /><figcaption>IG Insights (87.1K views)</figcaption></figure>
+        </div>
+        <div class="pm-filter-row" role="group" aria-label="Filter certificates">
+          <button type="button" class="pm-filter-btn hit ${certFilter === "all" ? "on" : ""}" data-cf="all">All Featured (${CURATED_CERTS.length})</button>
+          <button type="button" class="pm-filter-btn hit ${certFilter === "vol" ? "on" : ""}" data-cf="vol">Volunteering &amp; Campaigns</button>
+          <button type="button" class="pm-filter-btn hit ${certFilter === "trn" ? "on" : ""}" data-cf="trn">Digital Marketing, PR &amp; AI Training</button>
+        </div>
+        <div id="pm-cert-grid" class="pm-grid">${renderCertGridHTML()}</div>
+      `;
+    }
+    pmodalBody.scrollTop = 0;
+  }
+
+  function openPortfolioModal(tabKey = "case-mixmatch") {
+    Sound.clickTick(1240);
+    renderModalTab(tabKey);
+    pmodal.hidden = false;
+  }
+
+  function closePortfolioModal() {
+    pmodal.hidden = true;
+    Sound.clickTick(860);
+  }
+
+  pmodalClose.addEventListener("click", closePortfolioModal);
+  pmodalBackdrop.addEventListener("click", closePortfolioModal);
+
+  pmodalTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      Sound.clickTick(1140);
+      renderModalTab(btn.dataset.tab);
+    });
+  });
+
+  pmodalBody.addEventListener("click", (e) => {
+    const fBtn = e.target.closest("[data-cf]");
+    if (fBtn) {
+      certFilter = fBtn.dataset.cf;
+      Sound.clickTick(1100);
+      pmodalBody.querySelectorAll("[data-cf]").forEach((b) => b.classList.toggle("on", b === fBtn));
+      const grid = document.getElementById("pm-cert-grid");
+      if (grid) grid.innerHTML = renderCertGridHTML();
+      return;
+    }
+    const zImg = e.target.closest("img[data-zoom]");
+    if (zImg) {
+      zoomLbImg.src = zImg.src;
+      zoomLbImg.alt = zImg.alt;
+      zoomLb.hidden = false;
+    }
+  });
+
+  zoomLb.addEventListener("click", () => {
+    zoomLb.hidden = true;
+  });
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-modal]");
+    if (!trigger) return;
+    // Stickers inside #about-para drop onto the floorline first; their floor pill opens the modal
+    if (trigger.classList.contains("ic")) return;
+    e.preventDefault();
+    openPortfolioModal(trigger.dataset.modal);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!zoomLb.hidden) {
+        zoomLb.hidden = true;
+      } else if (!pmodal.hidden) {
+        closePortfolioModal();
+      }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     5. Responsive Viewport, .world Laptop Quad & Beam Canvas Sizing
      ------------------------------------------------------------------------ */
   let isPhone = false;
   let isNarrowPhone = false;
   let stageW = 1440;
   let stageH = 900;
 
-  // Unified .world resting transform metrics for #about-stage
   let lap = {
     x: 548,
     y: 553.32,
@@ -305,33 +592,29 @@
     stageW = vw;
     stageH = vh;
 
-    // Exact 16.4x viewportHeight virtual scroll track matching original (14,760px at 900px, 13,316.8px at 812px)
+    // Exact 16.4x viewportHeight virtual scroll track
     scrollTrack.style.height = `${Math.round(vh * 16.4)}px`;
 
-    // Original breakpoint behavior: <770px width or tall portrait aspect <0.72 activates html.phone
     isPhone = vw < 768 || vw / vh < 0.72;
     isNarrowPhone = vw < 520;
     root.classList.toggle("phone", isPhone);
     root.classList.toggle("narrow-phone", isNarrowPhone);
 
     pillarLabels.forEach((lbl) => {
-      lbl.textContent = isPhone ? lbl.dataset.cat : "VIEWS";
+      lbl.textContent = isPhone ? lbl.dataset.cat : lbl.dataset.cat === "STORY" ? "FINALIST" : lbl.dataset.cat === "WRITING" ? "CAROUSEL" : "VIEWS";
     });
 
     // Compute 16:10 laptop screen quad inside .world
     let w, h, x, y;
     if (!isPhone) {
-      // Desktop & split-pane (770px..2560px+): keep laptop generously readable & clear of right iPod
       w = Math.max(336, Math.min(vw * 0.2389, vh * 0.42));
       if (vw < 1020) {
-        // On split-pane viewports (like 760x900..1000x900), center laptop cleanly above/left of iPod
         w = Math.min(340, vw * 0.45);
       }
       h = w / 1.6;
       x = (vw - w) * 0.5;
       y = vw < 1020 ? vh * 0.585 : vh * 0.6148;
     } else {
-      // Mobile / tall portrait
       w = Math.min(vw * 0.58, 248);
       h = w / 1.6;
       x = (vw - w) * 0.5;
@@ -339,24 +622,20 @@
     }
 
     const s0 = w / vw;
-    let restX = x;
+    const restX = x;
     let restY;
     let aboutFs;
 
     if (!isNarrowPhone) {
-      // Center .about-stage vertically on the laptop screen center so all 9 lines sit dead-center & unclipped
       restY = y + (h - vh * s0) * 0.5;
-      // Scale font-size proportionally to min(vw, vh*1.6) so all 9 lines fit 70% of the 16:10 screen height
       const effW = Math.min(vw, vh * 1.6);
-      aboutFs = Math.max(20, Math.min(58.63, effW * 0.0392));
+      aboutFs = Math.max(20, Math.min(57.5, effW * 0.0386));
     } else {
-      // Narrow phone (<520px, e.g. 375x812): align top of bio paragraph cleanly inside top of laptop bezel
-      aboutFs = Math.max(21, Math.min(26.6, vw * 0.068));
+      aboutFs = Math.max(20.5, Math.min(26.2, vw * 0.066));
       const topPadInStage = 46;
       restY = y - topPadInStage * s0;
     }
 
-    // Mathematical bezel-exact clip bounds: visible region of .about-stage at z=0 maps to [y, y + h]
     const clipTop = Math.max(0, (y - restY) / s0);
     const clipBottom = Math.max(0, vh - (y + h - restY) / s0);
 
@@ -370,10 +649,8 @@
     root.style.setProperty("--lap-h", `${h.toFixed(2)}px`);
     root.style.setProperty("--about-fs", `${aboutFs.toFixed(2)}px`);
 
-    // Lock #about-stage at its constant resting quad inside .world
     aboutStage.style.transform = `translate3d(${restX.toFixed(2)}px, ${restY.toFixed(2)}px, 0) scale(${s0.toFixed(6)})`;
 
-    // Resize volumetric projector beam canvas
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     beamCanvas.width = Math.round(vw * dpr);
     beamCanvas.height = Math.round(vh * dpr);
@@ -402,7 +679,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Hero Character Head Parallax & Dance Interaction
+     6. Hero Character Head Parallax & Dance Interaction
      ------------------------------------------------------------------------ */
   let activeSectionIndex = 0;
 
@@ -442,7 +719,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Section 02 · About Me — Interactive Click-to-Drop & Scroll Cascade
+     7. Section 02 · About Me — Interactive Click-to-Drop & Scroll Cascade
      ------------------------------------------------------------------------ */
   stickers.forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -475,11 +752,12 @@
       const item = document.createElement("div");
       item.className = "floor-item";
 
+      let linksWrap = null;
       if (btn.dataset.links) {
         try {
           const links = JSON.parse(btn.dataset.links);
           if (Array.isArray(links) && links.length) {
-            const linksWrap = document.createElement("div");
+            linksWrap = document.createElement("div");
             linksWrap.className = "cap-links";
             links.forEach((lnk) => {
               const a = document.createElement("a");
@@ -490,10 +768,24 @@
               a.textContent = lnk.label;
               linksWrap.appendChild(a);
             });
-            item.appendChild(linksWrap);
           }
         } catch (_) {}
       }
+
+      if (btn.dataset.modal) {
+        if (!linksWrap) {
+          linksWrap = document.createElement("div");
+          linksWrap.className = "cap-links";
+        }
+        const mBtn = document.createElement("button");
+        mBtn.type = "button";
+        mBtn.className = "hit";
+        mBtn.textContent = "view work \u2197";
+        mBtn.addEventListener("click", () => openPortfolioModal(btn.dataset.modal));
+        linksWrap.appendChild(mBtn);
+      }
+
+      if (linksWrap) item.appendChild(linksWrap);
 
       if (btn.dataset.caption) {
         const cap = document.createElement("div");
@@ -536,7 +828,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Section 03 · My Videos — Dynamic Overhead Spotlight & Reel Timer Loop
+     8. Section 03 · Social & Stories — Dynamic Overhead Spotlight & Timer Loop
      ------------------------------------------------------------------------ */
   let activeReelIdx = 0;
   let reelInterval = null;
@@ -626,13 +918,12 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Section 04 · Things I've Built — 3D Projector, Slide Gate & Canvas Beam
+     9. Section 04 · Featured Work — 3D Projector, Slide Gate & Canvas Beam
      ------------------------------------------------------------------------ */
   let currentSlideIdx = 0;
   let lastScrollSlideBand = 0;
   let beamIntensity = 0;
 
-  // 30 drifting dust motes rendered inside the volumetric light cone
   const dustParticles = Array.from({ length: 30 }, () => ({
     u: Math.random(),
     v: Math.random(),
@@ -658,18 +949,28 @@
     projCounter.textContent = p.num;
     projTitle.textContent = p.title;
     projDesc.textContent = p.desc;
-    projWallLink.href = p.primaryUrl;
-    projWallLink.setAttribute("aria-label", `Open projected project: ${p.title}`);
+    projWallLink.href = `#${p.modal}`;
+    projWallLink.dataset.modal = p.modal;
+    projWallLink.setAttribute("aria-label", `Open projected work: ${p.title}`);
 
     projLinks.innerHTML = "";
     p.links.forEach((lnk) => {
-      const a = document.createElement("a");
-      a.className = "proj-pill hit";
-      a.href = lnk.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = lnk.label;
-      projLinks.appendChild(a);
+      if (lnk.modal) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "proj-pill hit";
+        b.dataset.modal = lnk.modal;
+        b.textContent = lnk.label;
+        projLinks.appendChild(b);
+      } else {
+        const a = document.createElement("a");
+        a.className = "proj-pill hit";
+        a.href = lnk.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = lnk.label;
+        projLinks.appendChild(a);
+      }
     });
 
     projSlides.forEach((img, i) => {
@@ -703,7 +1004,6 @@
     const ly = pRect.top + pRect.height * LENS_NORM_Y;
     const lensR = Math.max(8, pRect.width * 0.062);
 
-    // Determine outer tangent corners of .proj-wall from lens (lx, ly)
     const corners = [
       { x: wRect.left, y: wRect.top },
       { x: wRect.right, y: wRect.top },
@@ -739,13 +1039,11 @@
     const lBx = lx + Math.cos(perpAngle) * lensR;
     const lBy = ly + Math.sin(perpAngle) * lensR;
 
-    // Subtle realistic warm projector lamp flicker
     const flicker = 0.96 + 0.04 * Math.sin(nowMs * 0.017) * Math.cos(nowMs * 0.029);
     const alpha = beamIntensity * flicker;
 
     beamCtx.save();
 
-    // 1. Soft volumetric trapezoid cone
     const grad = beamCtx.createLinearGradient(lx, ly, wcx, wcy);
     grad.addColorStop(0, `rgba(252, 238, 246, ${(0.28 * alpha).toFixed(3)})`);
     grad.addColorStop(0.28, `rgba(236, 220, 238, ${(0.14 * alpha).toFixed(3)})`);
@@ -765,7 +1063,6 @@
     beamCtx.fillStyle = grad;
     beamCtx.fill();
 
-    // Warm bright optical flare at lens exit
     const lensFlare = beamCtx.createRadialGradient(lx, ly, 1, lx, ly, lensR * 2.6);
     lensFlare.addColorStop(0, `rgba(255, 248, 252, ${(0.46 * alpha).toFixed(3)})`);
     lensFlare.addColorStop(1, "rgba(255, 240, 248, 0)");
@@ -775,7 +1072,6 @@
     beamCtx.fill();
     beamCtx.restore();
 
-    // 2. Drifting dust bokeh motes clipped strictly inside the light beam
     beamCtx.beginPath();
     beamCtx.moveTo(lAx, lAy);
     beamCtx.lineTo(cA.x, cA.y);
@@ -792,8 +1088,7 @@
       if (m.v < 0) m.v = 1;
       if (m.v > 1) m.v = 0;
 
-      // Bilinear interpolation inside beam trapezoid [lens -> wall]
-      const t = 0.04 + m.u * 0.72; // concentrate dust near warm projector beam mouth
+      const t = 0.04 + m.u * 0.72;
       const topX = lAx + (cA.x - lAx) * t;
       const topY = lAy + (cA.y - lAy) * t;
       const botX = lBx + (cB.x - lBx) * t;
@@ -815,7 +1110,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Master Scroll Timeline & Exponential rAF Lerp (~750ms Settle)
+     10. Master Scroll Timeline & Exponential rAF Lerp (~750ms Settle)
      ------------------------------------------------------------------------ */
   let targetProgress = 0;
   let smoothProgress = 0;
@@ -876,7 +1171,7 @@
     ipodNowName.textContent = sec.name;
 
     ipodWheel.setAttribute("aria-valuenow", String(secIdx + 1));
-    ipodWheel.setAttribute("aria-valuetext", `${sec.id} · ${sec.name}`);
+    ipodWheel.setAttribute("aria-valuetext", `${sec.id} \u00b7 ${sec.name}`);
 
     ipodRows.forEach((row, i) => {
       row.classList.toggle("active", i === secIdx);
@@ -895,22 +1190,21 @@
   }
 
   function renderTimeline(p) {
-    // 1. Active section label on iPod (matches original checkpoint boundaries)
     let secIdx = 0;
     if (p < 0.075) {
       secIdx = 0; // 01 · home
     } else if (p < 0.385) {
       secIdx = 1; // 02 · about me
     } else if (p < 0.61) {
-      secIdx = 2; // 03 · my videos
+      secIdx = 2; // 03 · social & stories
     } else if (p < 0.895) {
-      secIdx = 3; // 04 · things i've built
+      secIdx = 3; // 04 · featured work
     } else {
       secIdx = 4; // 05 · say hi
     }
     updateActiveSectionUI(secIdx);
 
-    // 2. Continuous #stage RGB background color curve across 0% -> 100%
+    // Continuous #stage RGB background color curve across 0% -> 100%
     if (p < 0.08) {
       stage.style.backgroundColor = "rgb(242, 236, 226)";
     } else if (p < 0.105) {
@@ -923,24 +1217,22 @@
       stage.style.backgroundColor = lerpColor(COL_MIST, COL_DARK, easeInOutCubic(remap(p, 0.355, 0.388)));
     } else if (p < 0.875) {
       stage.style.backgroundColor = "rgb(21, 18, 23)";
-    } else if (p < 0.94) {
-      stage.style.backgroundColor = lerpColor(COL_DARK, COL_IVORY, easeInOutCubic(remap(p, 0.875, 0.94)));
+    } else if (p < 0.932) {
+      stage.style.backgroundColor = lerpColor(COL_DARK, COL_IVORY, easeInOutCubic(remap(p, 0.875, 0.932)));
     } else {
       stage.style.backgroundColor = "rgb(242, 236, 226)";
     }
 
-    // 3. Section 01 & 02 — Unified .world Camera Zoom + Word Illumination + 30%–36% Sticker Cascade
+    // Section 01 & 02 — Unified .world Camera Zoom + Word Illumination + Sticker Cascade
     const inHeroAbout = p < 0.388;
     layerHero.classList.toggle("on", inHeroAbout);
     layerHero.classList.toggle("live", p < 0.32);
 
     if (inHeroAbout) {
-      // Hero headline fades out across 1.2% -> 3.8%
       const headAlpha = 1 - remap(p, 0.012, 0.038);
       heroHeadline.style.opacity = headAlpha.toFixed(3);
       heroHeadline.style.visibility = headAlpha <= 0.01 ? "hidden" : "visible";
 
-      // Unified .world zoom from laptop screen quad (1.5% -> 9.5%)
       const z = easeInOutCubic(remap(p, 0.015, 0.095));
       const curScale = lap.s0 + (1 - lap.s0) * z;
       const ws = curScale / lap.s0;
@@ -953,17 +1245,17 @@
         world.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${ws.toFixed(5)})`;
       }
 
-      // Bezel-exact clip-path clears smoothly to none when zoom finishes
+      // Keep #about-stage strictly clipped inside the laptop bezel until the bezel reaches viewport edges
       if ((lap.clipTop > 0.2 || lap.clipBottom > 0.2) && z < 0.998) {
-        const ct = (lap.clipTop * (1 - z)).toFixed(2);
-        const cb = (lap.clipBottom * (1 - z)).toFixed(2);
-        const rad = ((1 - z) * 4).toFixed(1);
+        const tOpen = easeInOutCubic(remap(z, 0.82, 1.0));
+        const ct = (lap.clipTop * (1 - tOpen)).toFixed(2);
+        const cb = (lap.clipBottom * (1 - tOpen)).toFixed(2);
+        const rad = ((1 - tOpen) * 4).toFixed(1);
         aboutStage.style.clipPath = `inset(${ct}px 0px ${cb}px 0px round ${rad}px)`;
       } else {
         aboutStage.style.clipPath = "none";
       }
 
-      // Character & laptop hardware fade out cleanly at 8.2% -> 10.2% (already outside viewport edges)
       const hwAlpha = 1 - remap(p, 0.082, 0.102);
       heroHardware.style.opacity = hwAlpha.toFixed(3);
       heroHardware.style.visibility = hwAlpha <= 0.01 ? "hidden" : "visible";
@@ -972,13 +1264,12 @@
 
       // Word-by-word bio illumination across 9.5% -> 28%
       const revealT = remap(p, 0.095, 0.28);
-      const baseLit = 4; // "hi, i'm [avatar] vivian," lit inside laptop at rest
+      const baseLit = 4; // "hi, i'm [avatar] nicole," lit inside laptop at rest
       const litCount = baseLit + Math.floor(revealT * (aboutTokens.length - baseLit + 1));
       for (let i = 0; i < aboutTokens.length; i++) {
         aboutTokens[i].classList.toggle("lit", i < litCount);
       }
 
-      // Transition 02 -> 03 (30% -> 36.5%): Bio clears & 8 stickers drop with gravity onto .floorline
       const exitParaAlpha = (1 - remap(p, 0.31, 0.352)) * (1 - remap(p, 0.352, 0.382));
       aboutContent.style.opacity = exitParaAlpha.toFixed(3);
 
@@ -986,17 +1277,19 @@
       aboutStage.style.opacity = roomFade.toFixed(3);
     }
 
-    // FX Layer: Glowing Floorline & Gravity Sticker Cascade (active in Section 02 & 30%–37% exit)
+    // FX Layer: Glowing Floorline & Gravity Sticker Cascade
     const floorIn = remap(p, 0.085, 0.11);
     const floorOut = 1 - remap(p, 0.362, 0.386);
     const floorAlpha = Math.min(floorIn, floorOut);
+    const dockAlpha = Math.min(floorIn, 1 - remap(p, 0.305, 0.33));
     fxFloorline.style.opacity = floorAlpha.toFixed(3);
-    floorDock.style.opacity = (Math.min(floorIn, 1 - remap(p, 0.305, 0.33))).toFixed(3);
+    floorDock.style.opacity = dockAlpha.toFixed(3);
+    floorDock.classList.toggle("inactive", dockAlpha <= 0.02);
 
     const inCascade = p >= 0.298 && p <= 0.385;
     if (inCascade) {
       const floorY = stageH - (isPhone ? 158 : 66) - 26;
-      const casGlobalT = remap(p, 0.30, 0.362);
+      const casGlobalT = remap(p, 0.3, 0.362);
       const casFadeOut = 1 - remap(p, 0.362, 0.384);
 
       cascadeBadges.forEach((b) => {
@@ -1004,7 +1297,7 @@
         const localT = clamp01((casGlobalT - b.delay) / (1 - b.delay));
         const grav = localT * localT;
         const startX = stageW * b.slotFrac;
-        const startY = stageH * 0.36 + (b.slotFrac * 110);
+        const startY = stageH * 0.36 + b.slotFrac * 110;
         const curY = startY + (floorY - startY) * Math.min(1, grav * 1.08);
         const rot = b.spinDeg * localT;
         b.el.style.opacity = (clamp01(localT * 4) * casFadeOut).toFixed(3);
@@ -1017,7 +1310,7 @@
       });
     }
 
-    // 4. Section 03 · My Videos (38.5% -> 60.5%)
+    // Section 03 · Social & Stories (38.5% -> 60.5%)
     const inVid = p >= 0.382 && p < 0.608;
     layerVid.classList.toggle("on", inVid);
     layerVid.classList.toggle("live", p >= 0.398 && p < 0.582);
@@ -1028,11 +1321,9 @@
       const vidAlpha = Math.min(vidEnter, vidExit);
       layerVid.style.opacity = vidAlpha.toFixed(3);
 
-      // Left column subtle rise
       const leftY = (1 - vidEnter) * 20 - (1 - vidExit) * 14;
       pvLeft.style.transform = `translate3d(0, ${leftY.toFixed(1)}px, 0)`;
 
-      // Staggered podium columns entrance (matches original 40%–42.5% stagger)
       const colRanges = [
         [0.39, 0.42],
         [0.395, 0.428],
@@ -1045,13 +1336,13 @@
         col.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0)`;
       });
 
-      // Scroll-scrubbed view counter: 2,018,718 at 39.5% -> 2,643,123 at 46%
+      // Scroll-scrubbed verified 30-day Instagram view counter: 62,400 -> 87,100
       const countT = easeOutCubic(remap(p, 0.395, 0.46));
-      const countVal = Math.round(2018718 + (2643123 - 2018718) * countT);
+      const countVal = Math.round(62400 + (87100 - 62400) * countT);
       viewCounterEl.textContent = countVal.toLocaleString("en-US");
     }
 
-    // 5. Section 04 · Things I've Built (60% -> 90.5%)
+    // Section 04 · Featured Work (60% -> 90.5%)
     const inProj = p >= 0.598 && p < 0.91;
     layerProj.classList.toggle("on", inProj);
     layerProj.classList.toggle("live", p >= 0.625 && p < 0.885);
@@ -1059,8 +1350,7 @@
     if (inProj) {
       layerProj.style.opacity = "1";
 
-      // Projector rises in first (60% -> 63%) and fades out at exit (88% -> 90.8%)
-      const projIn = easeOutCubic(remap(p, 0.60, 0.632));
+      const projIn = easeOutCubic(remap(p, 0.6, 0.632));
       const projOut = 1 - remap(p, 0.88, 0.908);
       const projVis = Math.min(projIn, projOut);
       const projY = (1 - projIn) * 14;
@@ -1068,7 +1358,6 @@
       projectorBtn.style.transform = `translate3d(0, ${projY.toFixed(1)}px, 0)`;
       projHint.style.opacity = (projVis * 0.72).toFixed(3);
 
-      // Projection wall scales out from the projector lens (62% -> 65.2%) & retracts back to lens (86.5% -> 89.8%)
       const wallIn = easeOutCubic(remap(p, 0.62, 0.652));
       const wallOut = easeInOutCubic(1 - remap(p, 0.865, 0.898));
       const wallAlpha = Math.min(wallIn, wallOut);
@@ -1076,14 +1365,11 @@
       projWall.style.opacity = wallAlpha.toFixed(3);
       projWall.style.transform = `scale(${wallScale.toFixed(4)})`;
 
-      // Volumetric beam intensity matches wall projection
       beamIntensity = wallAlpha;
 
-      // Top-left caption enters at 63.5% -> 66% and fades at 86% -> 88.8%
       const capAlpha = Math.min(easeOutCubic(remap(p, 0.635, 0.66)), 1 - remap(p, 0.86, 0.888));
       projCaption.style.opacity = capAlpha.toFixed(3);
 
-      // Scroll-driven slide bands (65%..86%): 01/04 -> 02/04 -> 03/04 -> 04/04
       if (p >= 0.645 && p <= 0.865) {
         let band = 0;
         if (p < 0.72) band = 0;
@@ -1100,12 +1386,12 @@
       beamIntensity = 0;
     }
 
-    // 6. Section 05 · Say Hi (89.5% -> 100%)
-    const inContact = p >= 0.892;
+    // Section 05 · Say Hi (91% -> 100% — timed after dark->ivory transition for crisp legibility)
+    const inContact = p >= 0.908;
     layerContact.classList.toggle("on", inContact);
-    layerContact.classList.toggle("live", p >= 0.905);
+    layerContact.classList.toggle("live", p >= 0.918);
     if (inContact) {
-      const contactAlpha = easeOutCubic(remap(p, 0.892, 0.94));
+      const contactAlpha = easeOutCubic(remap(p, 0.91, 0.952));
       layerContact.style.opacity = contactAlpha.toFixed(3);
     }
   }
@@ -1114,7 +1400,6 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - lastRafTime) / 1000));
     lastRafTime = now;
 
-    // Exponential decay lerp (~750ms settle time matching original site inertia)
     const diff = targetProgress - smoothProgress;
     if (Math.abs(diff) > 0.00004) {
       const alpha = 1 - Math.exp(-dt * 7.8);
@@ -1133,7 +1418,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Pearlescent iPod Navigation Widget (Menu + Circular Click Wheel)
+     11. Pearlescent iPod Navigation Widget (Menu + Circular Click Wheel)
      ------------------------------------------------------------------------ */
   let isListing = false;
 
@@ -1186,7 +1471,6 @@
     });
   });
 
-  // Rotary Click-Wheel Drag
   let wheelDragging = false;
   let lastWheelAngle = 0;
   let angleAccumulator = 0;
@@ -1240,7 +1524,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     11. Custom Cursor & Fluffy Samoyed Companion Sprite (Fine Pointer)
+     12. Custom Cursor & Fluffy Companion Sprite (Fine Pointer)
      ------------------------------------------------------------------------ */
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
@@ -1257,7 +1541,7 @@
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      const hit = e.target && e.target.closest && e.target.closest(".hit, a, button, [role='slider']");
+      const hit = e.target && e.target.closest && e.target.closest(".hit, a, button, [role='slider'], [data-zoom]");
       cursorDot.classList.toggle("hover", Boolean(hit));
     });
 
@@ -1287,8 +1571,32 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. Boot & Dismiss Preloader
+     13. Boot & Dismiss Preloader
      ------------------------------------------------------------------------ */
+  const GALLERY_PRELOAD = [
+    "g-mix_team.jpg", "g-mix_sign.jpg", "g-c_mix.jpg",
+    "g-knowit.jpg", "g-teach1.jpg", "g-teach2.jpg", "g-srikandi_card.jpg", "g-jss_card.jpg",
+    "g-jsc1.jpg", "g-jsc2.jpg", "g-jsc3.jpg", "g-jsc4.jpg", "g-jsc5.jpg", "g-jsc6.jpg", "g-jsc7.jpg", "g-jsc8.jpg", "g-jsc9.jpg",
+    "g-ris1.jpg", "g-ris2.jpg", "g-ris3.jpg", "g-ris4.jpg", "g-ris5.jpg", "g-ris6.jpg", "g-ris7.jpg", "g-ris8.jpg",
+    "g-doc.jpg", "g-tracker.jpg",
+    "g-mod_beauty.jpg", "g-mod_editorial.jpg", "g-mod_teddy.jpg", "g-mod_cafe.jpg", "g-mod_mirror.jpg", "g-mod_char.jpg",
+    "g-ig_profile.jpg", "g-insights.jpg",
+    ...CURATED_CERTS.map((c) => `g-${c.src}`),
+  ];
+  const warmedImages = [];
+
+  function warmModalGallery() {
+    const seen = new Set();
+    GALLERY_PRELOAD.forEach((file) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      const im = new Image();
+      im.decoding = "async";
+      im.src = `assets/nicole/${file}`;
+      warmedImages.push(im);
+    });
+  }
+
   function init() {
     updateLayoutMetrics();
     syncTargetFromScroll();
@@ -1303,9 +1611,13 @@
 
     if (document.readyState === "complete") {
       dismiss();
+      warmModalGallery();
     } else {
-      window.addEventListener("load", dismiss, { once: true });
-      setTimeout(dismiss, 1500);
+      window.addEventListener("load", () => {
+        dismiss();
+      }, { once: true });
+      warmModalGallery();
+      setTimeout(dismiss, 900);
     }
   }
 
