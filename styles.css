@@ -242,10 +242,24 @@ button {
   text-wrap: balance;
 }
 
-/* Center Character & Open Laptop Hardware */
+/* Unified 3D Character + Sculpted Hands Holding Open Silver MacBook */
+.hero-unit {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 82%;
+  transform: translate3d(var(--head-x, 0px), var(--head-y, 0px), 0) rotate(var(--head-rot, 0deg));
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+.hero-unit.dancing {
+  animation: vivian-dance 0.54s cubic-bezier(0.36, 0, 0.66, 1) 6;
+}
+
 .hero-hardware {
   position: absolute;
   inset: 0;
+  z-index: 4;
   pointer-events: none;
   will-change: opacity;
 }
@@ -255,55 +269,22 @@ button {
   top: 0;
   left: 50%;
   height: 100%;
-  aspect-ratio: 673.47 / 900;
+  aspect-ratio: 3 / 4;
   transform: translateX(-50%);
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
-.hero-rig {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 94%;
-  transform: translate3d(var(--head-x, 0px), var(--head-y, 0px), 0) rotate(var(--head-rot, 0deg));
-  transition: transform 0.22s ease-out;
-  will-change: transform;
+.frames-fg {
+  z-index: 7;
+  will-change: opacity;
 }
 
 .hero-char-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  transform: translateY(-5.8%) scale(1.16);
-  transform-origin: 50% 42%;
-}
-
-.cap-embroidery {
-  position: absolute;
-  top: 14.4%;
-  left: 50%;
-  width: 31.5%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  opacity: 0.82;
-}
-
-.cap-text {
-  font-family: var(--sans);
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  fill: #d8d3d4;
-}
-
-/* Dance Groove Animation (character + cap embroidery move rigidly together) */
-.frames.dancing .hero-rig {
-  animation: vivian-dance 0.54s cubic-bezier(0.36, 0, 0.66, 1) 6;
+  display: block;
+  object-fit: fill;
 }
 
 @keyframes vivian-dance {
@@ -311,19 +292,19 @@ button {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
   25% {
-    transform: translate3d(-4px, -6px) scale(1.018) rotate(-2.4deg);
+    transform: translate3d(-4px, -5px) scale(1.014) rotate(-1.6deg);
   }
   50% {
-    transform: translate3d(0, 2px) scale(1.005) rotate(0.3deg);
+    transform: translate3d(0, 2px) scale(1.004) rotate(0.3deg);
   }
   75% {
-    transform: translate3d(4px, -6px) scale(1.018) rotate(2.4deg);
+    transform: translate3d(4px, -5px) scale(1.014) rotate(1.6deg);
   }
 }
 
 .hero-dance-hit {
   position: absolute;
-  top: 11%;
+  top: 12%;
   left: 24%;
   width: 52%;
   height: 44%;
@@ -361,137 +342,6 @@ button {
     transform: translate(var(--nx, 18px), -64px) scale(1.15) rotate(var(--nr, 14deg));
   }
 }
-
-/* Open Silver Laptop Bezel & Base inside .world */
-.laptop {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.laptop-lid {
-  position: absolute;
-  left: calc(var(--lap-x) - 9px);
-  top: calc(var(--lap-y) - 11px);
-  width: calc(var(--lap-w) + 18px);
-  height: calc(var(--lap-h) + 20px);
-  background: #1a171a;
-  border-radius: 13px 13px 5px 5px;
-  border: 1.5px solid #dcd5d7;
-  box-shadow:
-    0 14px 34px rgba(24, 16, 20, 0.24),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.laptop-camera-dot {
-  position: absolute;
-  top: 4px;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: #3a3640;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-}
-
-.laptop-screen-hole {
-  position: absolute;
-  left: 7.5px;
-  top: 9.5px;
-  width: var(--lap-w);
-  height: var(--lap-h);
-  border-radius: 3px;
-  background: #f4e8ec;
-}
-
-.laptop-base {
-  position: absolute;
-  left: calc(var(--lap-x) - 34px);
-  top: calc(var(--lap-y) + var(--lap-h) + 7px);
-  width: calc(var(--lap-w) + 68px);
-  height: 30px;
-}
-
-.laptop-keybed {
-  width: 92%;
-  height: 15px;
-  margin: 0 auto;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(56, 44, 49, 0.85) 0px,
-      rgba(56, 44, 49, 0.85) 14px,
-      rgba(225, 204, 210, 0.9) 14px,
-      rgba(225, 204, 210, 0.9) 16px
-    ),
-    linear-gradient(180deg, #d7bfc5 0%, #e7d4d9 100%);
-  border-top: 2px solid #cbb4ba;
-  border-left: 10px solid #e3d0d5;
-  border-right: 10px solid #e3d0d5;
-  transform: perspective(220px) rotateX(48deg);
-  transform-origin: top center;
-  border-radius: 3px 3px 0 0;
-}
-
-.laptop-lip {
-  position: relative;
-  width: 100%;
-  height: 14px;
-  margin-top: -2px;
-  border-radius: 3px 3px 9px 9px;
-  background: linear-gradient(90deg, #bfb2b6 0%, #efe6e8 16%, #dfd3d6 50%, #f1e8ea 84%, #b8abaf 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -3px 5px rgba(78, 62, 68, 0.28),
-    0 12px 22px rgba(20, 14, 17, 0.22);
-}
-
-.laptop-notch {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 48px;
-  height: 4px;
-  transform: translateX(-50%);
-  border-radius: 0 0 5px 5px;
-  background: rgba(110, 95, 100, 0.35);
-}
-
-.laptop-hand {
-  position: absolute;
-  top: calc(var(--lap-y) + var(--lap-h) - 6px);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  z-index: 9;
-}
-
-.laptop-hand-left {
-  left: calc(var(--lap-x) - 42px);
-  align-items: flex-start;
-}
-
-.laptop-hand-right {
-  left: calc(var(--lap-x) + var(--lap-w) + 12px);
-  align-items: flex-end;
-}
-
-.laptop-hand span {
-  display: block;
-  height: 9px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #f4cbb8 0%, #e4ac96 65%, #cd907b 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 245, 240, 0.75),
-    0 2px 4px rgba(55, 32, 28, 0.2);
-}
-
-.laptop-hand span:nth-child(1) { width: 26px; }
-.laptop-hand span:nth-child(2) { width: 30px; }
-.laptop-hand span:nth-child(3) { width: 28px; }
-.laptop-hand span:nth-child(4) { width: 22px; }
 
 /* ==========================================================================
    SECTION 02 · ABOUT ME (Locked inside .world Laptop Quad -> 1:1 Viewport)
@@ -2097,20 +1947,10 @@ html.phone .hero-title {
 }
 
 html.phone .frames {
-  top: 17vh;
-  height: 73vh;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-}
-
-html.phone .laptop-base {
-  left: calc(var(--lap-x) - 16px);
-  width: calc(var(--lap-w) + 32px);
-  height: 20px;
-}
-
-html.phone .laptop-hand {
-  transform: scale(0.72);
+  top: 15vh;
+  height: 71.5vh;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 93%, transparent 100%);
 }
 
 /* Section 02 Mobile */

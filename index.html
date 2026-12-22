@@ -14,6 +14,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2ece2'/%3E%3Cpath d='M16 5c1.2 7.2 3.8 9.8 11 11-7.2 1.2-9.8 3.8-11 11-1.2-7.2-3.8-9.8-11-11 7.2-1.2 9.8-3.8 11-11z' fill='%23b5207a'/%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="assets/nicole/hero-nicole.png" />
+  <link rel="preload" as="image" href="assets/nicole/hero-laptop-fg.png" />
   <link rel="preload" as="image" href="assets/placeholders/slide-projector.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -54,51 +55,30 @@
           <h1 class="hero-title">i turn ideas into clear stories, PR outreach and visual content for communities &amp; brands.</h1>
         </div>
 
-        <!-- Center 3D Character Portrait of Nicole + Open Silver Laptop Hardware -->
-        <div id="hero-hardware" class="hero-hardware">
-          <div id="hero-character-wrap" class="frames">
-            <div id="hero-rig" class="hero-rig">
+        <!-- Unified 3D Character + Sculpted Hands Holding Open Silver MacBook + Locked Screen Stage -->
+        <div id="hero-unit" class="hero-unit">
+          <div id="hero-hardware" class="hero-hardware">
+            <div id="hero-character-wrap" class="frames">
               <img
                 id="hero-character-img"
                 class="hero-char-img"
                 src="assets/nicole/hero-nicole.png"
-                alt="3D stylized portrait of Nicole Angela Saputra with wispy bangs, long dark-chestnut hair, black blazer, and silver pendant necklace"
+                alt="3D portrait of Nicole Angela Saputra holding an open silver laptop outward with both hands"
                 draggable="false"
               />
-            </div>
-            <button
-              id="nicole-dance-btn"
-              class="hero-dance-hit hit"
-              type="button"
-              aria-label="tap nicole to make her dance"
-              title="tap nicole to make her dance"
-            ></button>
-            <div id="dance-notes" class="dance-notes" aria-hidden="true"></div>
-          </div>
-
-          <!-- Open Silver Laptop Lid & Base (shares exact .world transform with #about-stage) -->
-          <div id="laptop-shell" class="laptop" aria-hidden="true">
-            <div class="laptop-lid">
-              <div class="laptop-camera-dot"></div>
-              <div class="laptop-screen-hole"></div>
-            </div>
-            <div class="laptop-base">
-              <div class="laptop-keybed"></div>
-              <div class="laptop-lip">
-                <div class="laptop-notch"></div>
-              </div>
-            </div>
-            <div class="laptop-hand laptop-hand-left">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div class="laptop-hand laptop-hand-right">
-              <span></span><span></span><span></span><span></span>
+              <button
+                id="nicole-dance-btn"
+                class="hero-dance-hit hit"
+                type="button"
+                aria-label="tap nicole to make her dance"
+                title="tap nicole to make her dance"
+              ></button>
+              <div id="dance-notes" class="dance-notes" aria-hidden="true"></div>
             </div>
           </div>
-        </div>
 
-        <!-- About Me Stage (02 · about me) — Pixel-locked inside .world laptop screen, zooms to 1:1 -->
-        <div id="about-stage" class="about-stage" aria-label="About Me">
+          <!-- About Me Stage (02 · about me) — Pixel-locked inside the 3D laptop screen opening, zooms to 1:1 -->
+          <div id="about-stage" class="about-stage" aria-label="About Me">
           <div class="about-room-bg" aria-hidden="true">
             <div class="about-aurora"></div>
           </div>
@@ -325,6 +305,17 @@
                 </svg>
               </button><span class="w">.</span>
             </p>
+          </div>
+          </div>
+
+          <!-- Foreground 3D Bezel Rim & Sculpted Thumbs/Fingers Collar (sits physically in front of #about-stage corners) -->
+          <div id="hero-laptop-fg-wrap" class="frames frames-fg" aria-hidden="true">
+            <img
+              class="hero-char-img"
+              src="assets/nicole/hero-laptop-fg.png"
+              alt=""
+              draggable="false"
+            />
           </div>
         </div>
       </div>

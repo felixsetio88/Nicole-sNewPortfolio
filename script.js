@@ -86,6 +86,12 @@
   const LENS_NORM_X = 0.897;
   const LENS_NORM_Y = 0.554;
 
+  // Exact normalized inner 16:10 screen glass opening inside 900x1200 hero-nicole.png & hero-laptop-fg.png
+  const SCREEN_NX = 218 / 900;
+  const SCREEN_NY = 732 / 1200;
+  const SCREEN_NW = 464 / 900;
+  const SCREEN_NH = 290 / 1200;
+
   /* ------------------------------------------------------------------------
      2. DOM References
      ------------------------------------------------------------------------ */
@@ -97,8 +103,10 @@
   const layerHero = document.getElementById("home");
   const world = document.getElementById("world");
   const heroHeadline = document.getElementById("hero-headline");
+  const heroUnit = document.getElementById("hero-unit");
   const heroHardware = document.getElementById("hero-hardware");
   const heroCharWrap = document.getElementById("hero-character-wrap");
+  const heroLaptopFgWrap = document.getElementById("hero-laptop-fg-wrap");
   const danceBtn = document.getElementById("nicole-dance-btn");
   const danceNotes = document.getElementById("dance-notes");
 
@@ -561,15 +569,17 @@
   let stageH = 900;
 
   let lap = {
-    x: 548,
-    y: 553.32,
-    w: 344.02,
-    h: 215.01,
-    s0: 0.2389,
-    restX: 548,
-    restY: 553.32,
+    x: 546,
+    y: 549,
+    w: 348,
+    h: 217.5,
+    s0: 0.241667,
+    restX: 546,
+    restY: 549,
     clipTop: 0,
+    clipRight: 0,
     clipBottom: 0,
+    clipLeft: 0,
   };
 
   const droppedStickers = new Map();
@@ -604,42 +614,43 @@
       lbl.textContent = isPhone ? lbl.dataset.cat : lbl.dataset.cat === "STORY" ? "FINALIST" : lbl.dataset.cat === "WRITING" ? "CAROUSEL" : "VIEWS";
     });
 
-    // Compute 16:10 laptop screen quad inside .world
-    let w, h, x, y;
-    if (!isPhone) {
-      w = Math.max(336, Math.min(vw * 0.2389, vh * 0.42));
-      if (vw < 1020) {
-        w = Math.min(340, vw * 0.45);
-      }
-      h = w / 1.6;
-      x = (vw - w) * 0.5;
-      y = vw < 1020 ? vh * 0.585 : vh * 0.6148;
-    } else {
-      w = Math.min(vw * 0.58, 248);
-      h = w / 1.6;
-      x = (vw - w) * 0.5;
-      y = vh * 0.555;
-    }
+    // Lock laptop screen quad directly to the 3:4 .frames container holding hero-nicole.png & hero-laptop-fg.png
+    const framesH = heroCharWrap.offsetHeight || vh;
+    const framesW = framesH * 0.75;
+    const framesLeft = (vw - framesW) * 0.5;
+    const framesTop = heroCharWrap.offsetTop || 0;
 
-    const s0 = w / vw;
-    const restX = x;
+    const x = framesLeft + framesW * SCREEN_NX;
+    const y = framesTop + framesH * SCREEN_NY;
+    const w = framesW * SCREEN_NW;
+    const h = framesH * SCREEN_NH;
+
+    let s0;
+    let restX;
     let restY;
     let aboutFs;
 
     if (!isNarrowPhone) {
+      // Cover the entire 16:10 transparent screen opening across any aspect ratio (16:9, 16:10, 4:3, split-pane)
+      s0 = Math.max(w / vw, h / vh);
+      restX = x + (w - vw * s0) * 0.5;
       restY = y + (h - vh * s0) * 0.5;
       const effW = Math.min(vw, vh * 1.6);
       aboutFs = Math.max(20, Math.min(57.5, effW * 0.0386));
     } else {
+      s0 = w / vw;
+      restX = x;
       aboutFs = Math.max(20.5, Math.min(26.2, vw * 0.066));
       const topPadInStage = 46;
       restY = y - topPadInStage * s0;
     }
 
     const clipTop = Math.max(0, (y - restY) / s0);
+    const clipRight = Math.max(0, vw - (x + w - restX) / s0);
     const clipBottom = Math.max(0, vh - (y + h - restY) / s0);
+    const clipLeft = Math.max(0, (x - restX) / s0);
 
-    lap = { x, y, w, h, s0, restX, restY, clipTop, clipBottom };
+    lap = { x, y, w, h, s0, restX, restY, clipTop, clipRight, clipBottom, clipLeft };
 
     root.style.setProperty("--stage-w", `${vw}px`);
     root.style.setProperty("--stage-h", `${vh}px`);
@@ -679,24 +690,25 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Hero Character Head Parallax & Dance Interaction
+     6. Hero Character Parallax & Dance Interaction
      ------------------------------------------------------------------------ */
   let activeSectionIndex = 0;
 
   window.addEventListener("pointermove", (e) => {
-    if (activeSectionIndex !== 0 || isPhone) return;
+    if (activeSectionIndex !== 0 || isPhone || smoothProgress > 0.012) return;
     const nx = (e.clientX / window.innerWidth - 0.5) * 2;
     const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-    heroCharWrap.style.setProperty("--head-x", `${(nx * 5.5).toFixed(2)}px`);
-    heroCharWrap.style.setProperty("--head-y", `${(ny * 3.5).toFixed(2)}px`);
-    heroCharWrap.style.setProperty("--head-rot", `${(nx * 1.35).toFixed(2)}deg`);
+    heroUnit.style.setProperty("--head-x", `${(nx * 4.0).toFixed(2)}px`);
+    heroUnit.style.setProperty("--head-y", `${(ny * 2.5).toFixed(2)}px`);
+    heroUnit.style.setProperty("--head-rot", `${(nx * 0.85).toFixed(2)}deg`);
   });
 
   danceBtn.addEventListener("click", () => {
+    if (smoothProgress > 0.02) return;
     Sound.danceChime();
-    heroCharWrap.classList.remove("dancing");
-    void heroCharWrap.offsetWidth;
-    heroCharWrap.classList.add("dancing");
+    heroUnit.classList.remove("dancing");
+    void heroUnit.offsetWidth;
+    heroUnit.classList.add("dancing");
 
     const glyphs = ["\u266A", "\u266B", "\u2726", "\u266A"];
     glyphs.forEach((g, idx) => {
@@ -714,8 +726,8 @@
     });
   });
 
-  heroCharWrap.addEventListener("animationend", () => {
-    heroCharWrap.classList.remove("dancing");
+  heroUnit.addEventListener("animationend", () => {
+    heroUnit.classList.remove("dancing");
   });
 
   /* ------------------------------------------------------------------------
@@ -1242,23 +1254,35 @@
       if (z <= 0.0001) {
         world.style.transform = "none";
       } else {
+        if (heroUnit.classList.contains("dancing")) {
+          heroUnit.classList.remove("dancing");
+        }
+        heroUnit.style.setProperty("--head-x", "0px");
+        heroUnit.style.setProperty("--head-y", "0px");
+        heroUnit.style.setProperty("--head-rot", "0deg");
         world.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${ws.toFixed(5)})`;
       }
 
-      // Keep #about-stage strictly clipped inside the laptop bezel until the bezel reaches viewport edges
-      if ((lap.clipTop > 0.2 || lap.clipBottom > 0.2) && z < 0.998) {
+      // Keep #about-stage strictly clipped inside all 4 sides of the 3D laptop screen bezel until zoom nears viewport edges
+      const hasClip = lap.clipTop > 0.2 || lap.clipRight > 0.2 || lap.clipBottom > 0.2 || lap.clipLeft > 0.2;
+      if (hasClip && z < 0.998) {
         const tOpen = easeInOutCubic(remap(z, 0.82, 1.0));
         const ct = (lap.clipTop * (1 - tOpen)).toFixed(2);
+        const cr = (lap.clipRight * (1 - tOpen)).toFixed(2);
         const cb = (lap.clipBottom * (1 - tOpen)).toFixed(2);
-        const rad = ((1 - tOpen) * 4).toFixed(1);
-        aboutStage.style.clipPath = `inset(${ct}px 0px ${cb}px 0px round ${rad}px)`;
+        const cl = (lap.clipLeft * (1 - tOpen)).toFixed(2);
+        const rad = ((1 - tOpen) * 5).toFixed(1);
+        aboutStage.style.clipPath = `inset(${ct}px ${cr}px ${cb}px ${cl}px round ${rad}px)`;
       } else {
         aboutStage.style.clipPath = "none";
       }
 
       const hwAlpha = 1 - remap(p, 0.082, 0.102);
+      const hwVis = hwAlpha <= 0.01 ? "hidden" : "visible";
       heroHardware.style.opacity = hwAlpha.toFixed(3);
-      heroHardware.style.visibility = hwAlpha <= 0.01 ? "hidden" : "visible";
+      heroHardware.style.visibility = hwVis;
+      heroLaptopFgWrap.style.opacity = hwAlpha.toFixed(3);
+      heroLaptopFgWrap.style.visibility = hwVis;
 
       aboutStage.classList.toggle("interactive", z > 0.92 && p < 0.305);
 
